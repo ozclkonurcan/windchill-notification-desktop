@@ -1,0 +1,67 @@
+directories:
+  output: dist-app
+  buildResources: build
+appId: com.designtech.plm.ptc.notification
+productName: Designtech PTC Notification App
+files:
+  - filter:
+      - dist-electron/**/*
+      - dist/**/*
+      - package.json
+extraFiles:
+  - from: node_modules/ldapjs
+    to: node_modules/ldapjs
+    filter:
+      - '**/*'
+  - from: node_modules/mssql
+    to: node_modules/mssql
+    filter:
+      - '**/*'
+  - from: node_modules/node-fetch
+    to: node_modules/node-fetch
+    filter:
+      - '**/*'
+extraResources:
+  - from: src/assets
+    filter:
+      - '*.ico'
+      - '*.png'
+      - '*.jpg'
+      - '*.svg'
+asar: false
+nodeGypRebuild: false
+npmRebuild: false
+win:
+  requestedExecutionLevel: asInvoker
+  icon: src/assets/converted_ico.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: PTC Bildirim Sistemi
+  installerIcon: src/assets/converted_ico.ico
+  uninstallerIcon: src/assets/converted_ico.ico
+  artifactName: ${productName}-v${version}-Setup.${ext}
+  displayLanguageSelector: false
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  guid: com.designtech.plm.ptc.notification.guid.unique
+linux:
+  icon: src/assets/converted_image.png
+  target:
+    - target: AppImage
+      arch:
+        - x64
+mac:
+  icon: src/assets/converted_ico.ico
+  target:
+    - target: dmg
+      arch:
+        - x64
+electronVersion: 30.5.1

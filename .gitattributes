@@ -1,0 +1,2 @@
+dist-app/*.exe filter=lfs diff=lfs merge=lfs -text
+dist-app/win-unpacked/*.exe filter=lfs diff=lfs merge=lfs -text
