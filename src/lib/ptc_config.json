@@ -1,5 +1,5 @@
 {
   "notificationApiService": {
-    "baseUrl": "http://localhost:5134"
+    "baseUrl": "http://192.168.1.11:5043"
   }
 }
